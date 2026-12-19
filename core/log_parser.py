@@ -1,18 +1,14 @@
-import string
 import re
 from datetime import datetime
 from pathlib import Path
 
 
-def parser():
-    
-    PROJECT_ROOT = Path(__file__).parent.parent
-    LOG_PATH = PROJECT_ROOT / "sample_logs" / "auth.log"
+def parser(path):
 
     lines_total = 0
     events = []
 
-    with open(LOG_PATH, encoding="utf-8") as logFile:
+    with open(path, encoding="utf-8") as logFile:
     
         for line in logFile:
             if not line.strip():
@@ -27,8 +23,11 @@ def parser():
             if not parts[2].startswith("sshd"):
                 continue
 
-            date_time = datetime.fromisoformat(parts[0])
-            date_time = date_time.strftime("%Y-%m-%d %H:%M:%S")
+            try:
+                date_time = datetime.fromisoformat(parts[0])
+                date_time = date_time.strftime("%Y-%m-%d %H:%M:%S")
+            except:
+                continue
 
             infoV1 = re.match(r"Failed password for (\S+) from (\S+) port", parts[3])
             infoV2 = re.match(r"Invalid user (\S+) from (\S+) port",parts[3])
@@ -58,8 +57,14 @@ def parser():
                 "source_ip" : source_ip,
                 "raw_line" : raw_line
             })
-            print("lines parsed", len(events))
+    
     return events, lines_total
 
-parser()
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).parent.parent
+    LOG_PATH = PROJECT_ROOT / "sample_logs" / "auth.log"
+    events, lines_total = parser(LOG_PATH)
+
+    print("lines_total: ", lines_total)
+    print("lines_parsed: ", len(events))
 
