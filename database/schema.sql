@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS log_imports
 (host_id INTEGER NOT NULL,
 import_id INTEGER PRIMARY KEY,
 file_name TEXT NOT NULL,
-imported_by TEXT NOT NULL,
+imported_by INTEGER NOT NULL,
 imported_at TEXT NOT NULL,
 lines_total INTEGER NOT NULL DEFAULT 0,
 lines_parsed INTEGER NOT NULL DEFAULT 0,

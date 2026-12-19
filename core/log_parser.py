@@ -1,0 +1,48 @@
+import string
+import re
+from datetime import datetime
+from pathlib import Path
+
+
+lines_total = 0
+def parser():
+    PROJECT_ROOT = Path(__file__).parent.parent
+    LOG_PATH = PROJECT_ROOT / "sample_logs" / "auth.log"
+    with open(LOG_PATH, encoding="utf-8") as logFile:
+    
+        for line in logFile:
+            if not line.strip():
+                continue
+            
+            lines_total += 1
+            raw_line = line.rstrip("\n")
+            parts = raw_line.split(" ", 3)
+
+            if len(parts) < 4:
+                continue
+            if not parts[2].startswith("sshd"):
+                continue
+
+            date_time = datetime.fromisoformat(parts[0])
+            date_time = date_time.strftime("%Y-%m-%d %H:%M:%S")
+            print(date_time)
+
+            infoV1 = re.match(r"Failed password for (\S+) from (\S+) port", parts[3])
+            infoV2 = re.match(r"Invalid user (\S+) from (\S+) port",parts[3])
+            infoV3 = re.match(r"Failed password for invalid user (\S+) from (\S+) port", parts[3])
+
+            infoV4 = re.match(r"Accepted password for (\S+) from (\S+) port", parts[3])
+            match = infoV1 or infoV3
+
+            if match:
+                event_type = "failed_login"
+                username = match.group(1)
+                source_ip = match.group(2)
+            elif infoV2:
+                event_type = "invalid_user"
+                username = infoV2.group(1)
+                source_ip = infoV2.group(2)
+            else:
+                return None
+
+        

@@ -2,6 +2,8 @@ log-analyzer-commands
 
 -make sure SQLite works
 python -c "import sqlite3; print(sqlite3.sqlite_version)"
+running a
+py -c "from database.users import any_users_exist; print(any_users_exist())"
 
 ->GIT COMMANDS
 
@@ -17,3 +19,5 @@ git commit --amend -m "initial structure"
 git status
 
 git log --oneline --stat (q to exit)
+
+py -c "from database.users import any_users_exist; print(any_users_exist())"
