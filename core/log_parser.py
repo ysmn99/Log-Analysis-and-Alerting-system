@@ -4,10 +4,14 @@ from datetime import datetime
 from pathlib import Path
 
 
-lines_total = 0
 def parser():
+    
     PROJECT_ROOT = Path(__file__).parent.parent
     LOG_PATH = PROJECT_ROOT / "sample_logs" / "auth.log"
+
+    lines_total = 0
+    events = []
+
     with open(LOG_PATH, encoding="utf-8") as logFile:
     
         for line in logFile:
@@ -25,7 +29,6 @@ def parser():
 
             date_time = datetime.fromisoformat(parts[0])
             date_time = date_time.strftime("%Y-%m-%d %H:%M:%S")
-            print(date_time)
 
             infoV1 = re.match(r"Failed password for (\S+) from (\S+) port", parts[3])
             infoV2 = re.match(r"Invalid user (\S+) from (\S+) port",parts[3])
@@ -42,7 +45,21 @@ def parser():
                 event_type = "invalid_user"
                 username = infoV2.group(1)
                 source_ip = infoV2.group(2)
+            elif infoV4:
+                event_type = "successful_login"
+                username = infoV4.group(1)
+                source_ip = infoV4.group(2)
             else:
-                return None
+                continue
+            events.append({
+                "event_time" : date_time,
+                "event_type" : event_type,
+                "username" : username,
+                "source_ip" : source_ip,
+                "raw_line" : raw_line
+            })
+            print("lines parsed", len(events))
+    return events, lines_total
 
-        
+parser()
+
