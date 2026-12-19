@@ -20,4 +20,5 @@ git status
 
 git log --oneline --stat (q to exit)
 
-py -c "from database.users import any_users_exist; print(any_users_exist())"
+-database manipulation
+Delete a user: py -c "from database.connection import get_connection; c = get_connection(); c.execute('DELETE FROM users WHERE user_name=?', ['testuser']); c.commit()"
