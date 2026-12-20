@@ -15,3 +15,12 @@ def get_or_create_host(host_name):
 
     conn.close()
     return host_id
+
+def insert_import(host_id, file_name, imported_by, imported_at):
+    conn = get_connection()
+    command = "INSERT INTO log_imports (host_id, file_name, imported_by, imported_at) VALUES (?, ?, ?, ?)"
+    cursor = conn.execute(command, (host_id, file_name, imported_by, imported_at,))    
+    conn.commit()
+    import_id = cursor.lastrowid
+    conn.close()
+    return import_id
