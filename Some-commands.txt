@@ -13,12 +13,11 @@ git config --global user.name "ysmn"
 git init -b main
 git config pull.ff only
 git add .
-git commit -m "initial structure"
-git commit --amend -m "initial structure"
-
+git commit -m ""
+git commit --amend -m ""
 git status
-
 git log --oneline --stat (q to exit)
+git ls-files
 
 -database manipulation
 Delete a user: py -c "from database.connection import get_connection; c = get_connection(); c.execute('DELETE FROM users WHERE user_name=?', ['testuser']); c.commit()"
