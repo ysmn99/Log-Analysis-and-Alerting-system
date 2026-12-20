@@ -18,6 +18,7 @@ git commit --amend -m ""
 git status
 git log --oneline --stat (q to exit)
 git ls-files
+git rebase -i HEAD~2 #opens editor with 2 last commits to interactively fix commit name 
 
 -database manipulation
 Delete a user: py -c "from database.connection import get_connection; c = get_connection(); c.execute('DELETE FROM users WHERE user_name=?', ['testuser']); c.commit()"

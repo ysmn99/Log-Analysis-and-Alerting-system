@@ -10,3 +10,10 @@ def create_user(user_name, password_hash, role):
         users.insert_user(user_name, password_hash, salt, role, time_stamp)
     else:
         raise ValueError("Password must be at least 8 characters")
+
+
+def login(user_name, password):
+    user_row = users.get_user_by_name(user_name)
+    if user_row == None:
+        return None
+    
