@@ -24,3 +24,14 @@ def insert_import(host_id, file_name, imported_by, imported_at):
     import_id = cursor.lastrowid
     conn.close()
     return import_id
+
+def insert_events(import_id, events):
+    conn = get_connection()
+    command = "INSERT INTO events (import_id, event_time, event_type, username, source_ip, raw_line) VALUES (?, ?, ?, ?, ?, ?)"
+    for event in events:
+        conn.execute(command, (import_id, event["event_time"], event["event_type"],
+                               event["username"], event["source_ip"], event["raw_line"]))
+    conn.commit()
+    conn.close()
+    
+

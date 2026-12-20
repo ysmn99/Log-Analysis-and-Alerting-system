@@ -68,8 +68,8 @@ if __name__ == "__main__":
     print("lines_total: ", lines_total)
     print("lines_parsed: ", len(events))
     
-counts = {}
-for event in events:
-    kind = event["event_type"]
-    counts[kind] = counts.get(kind, 0) + 1
-print(counts)
+    counts = {}
+    for event in events:
+        kind = event["event_type"]
+        counts[kind] = counts.get(kind, 0) + 1
+    print(counts)
