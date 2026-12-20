@@ -26,7 +26,7 @@ def parser(path):
             try:
                 date_time = datetime.fromisoformat(parts[0])
                 date_time = date_time.strftime("%Y-%m-%d %H:%M:%S")
-            except:
+            except ValueError:
                 continue
 
             infoV1 = re.match(r"Failed password for (\S+) from (\S+) port", parts[3])
@@ -67,4 +67,9 @@ if __name__ == "__main__":
 
     print("lines_total: ", lines_total)
     print("lines_parsed: ", len(events))
-
+    
+counts = {}
+for event in events:
+    kind = event["event_type"]
+    counts[kind] = counts.get(kind, 0) + 1
+print(counts)

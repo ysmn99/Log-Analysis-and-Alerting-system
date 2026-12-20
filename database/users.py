@@ -17,7 +17,10 @@ def insert_user(user_name, password_hash, password_salt, roles, created_at):
 
 def get_user_by_name(user_name):
     conn = get_connection()
-    command = "SELECT * FROM users WHERE username = ?"
-    row = conn.execute(command,(user_name,)).ferchone()
+    command = "SELECT * FROM users WHERE user_name = ?"
+    row = conn.execute(command,(user_name,)).fetchone()
     conn.close()
+    return row
+
+
    
