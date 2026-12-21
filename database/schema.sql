@@ -54,4 +54,4 @@ resolved_by INTEGER,
 resolved_at TEXT,
 FOREIGN KEY (rule_id) REFERENCES alert_rules(rule_id),
 FOREIGN KEY (import_id) REFERENCES log_imports(import_id),
-FOREIGN KEY (resolved_by) REFERENCES users(user_id));
+FOREIGN KEY (resolved_by) REFERENCES users(user_id));py -m gui.events_window
