@@ -20,8 +20,9 @@ def parser(path):
 
             if len(parts) < 4:
                 continue
-            if not parts[2].startswith("sshd"):
-                continue
+            if not parts[2].startswith("sshd"):     #sshd is the server used to generate logs so 
+                continue                                   #other lines are not relevant
+               
 
             try:
                 date_time = datetime.fromisoformat(parts[0])
@@ -35,6 +36,8 @@ def parser(path):
 
             infoV4 = re.match(r"Accepted password for (\S+) from (\S+) port", parts[3])
             match = infoV1 or infoV3
+
+            #regex matchs to relevanl found lines in the imported logs
 
             if match:
                 event_type = "failed_login"
@@ -69,7 +72,7 @@ if __name__ == "__main__":
     print("lines_parsed: ", len(events))
     
     counts = {}
-    for event in events:
+    for event in events:    #counts accurance of each event مبنستعملهاش دي كانت للتست فقط
         kind = event["event_type"]
         counts[kind] = counts.get(kind, 0) + 1
     print(counts)
