@@ -15,6 +15,7 @@ def import_log(path, host_name, user_id):
     when = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     import_id = insert_import(host_id, Path(path).name, user_id, when)
+    insert_events(import_id, events)
     update_import_counts(import_id, lines_total, len(events))
     run_alerts(import_id)
     return import_id

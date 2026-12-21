@@ -1,6 +1,6 @@
 from datetime import datetime
 from database.alerts import get_enabled_rules, get_failed_login_events, insert_alert
-
+from database.alerts import resolve_alert
 def run_alerts(import_id):
     rules = get_enabled_rules()
     rows = get_failed_login_events(import_id)
@@ -24,5 +24,9 @@ def run_alerts(import_id):
                     details = f"{n} failed logins within {window} minutes"
                     insert_alert(rule["rule_id"], import_id, ip, triggered_at, details)
                     break
-                    
-        
+
+
+
+def resolve(alert_id, user_id):
+    time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    resolve_alert(alert_id, user_id, time)
