@@ -37,3 +37,11 @@ def resolve_alert(alert_id, user_id, resolved_at):
     conn.execute(command, (user_id, resolved_at, alert_id))
     conn.commit()
     conn.close()
+
+def get_top_failed_ips():
+    conn = get_connection()
+    command = "SELECT source_ip, COUNT(*) AS failures FROM events WHERE event_type = 'failed_login' GROUP BY source_ip ORDER BY failures DESC"
+    top_failed = conn.execute(command).fetchall()
+    conn.close()
+    return top_failed
+
