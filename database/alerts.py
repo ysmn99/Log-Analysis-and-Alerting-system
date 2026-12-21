@@ -9,3 +9,10 @@ def ensure_default_alert_rule():
         conn.execute(command2, ("brute force", "failed_login_burst", 5, 5, "high"))
         conn.commit()
     conn.close()
+
+def get_enabled_rules():
+    conn = get_connection()
+    command = "SELECT * FROM alert_rules WHERE enabled = 1"
+    enabled = conn.execute(command).fetchall()
+    conn.close()
+    return enabled
