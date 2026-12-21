@@ -16,3 +16,17 @@ def get_enabled_rules():
     enabled = conn.execute(command).fetchall()
     conn.close()
     return enabled
+
+def get_failed_login_events(import_id):
+    conn = get_connection()
+    command = "SELECT source_ip, event_time FROM events WHERE import_id = ? AND event_type = 'failed_login' ORDER BY source_ip, event_time"
+    cursor = conn.execute(command, (import_id,)).fetchall()
+    conn.close()
+    return cursor
+
+def insert_alert(rule_id, import_id, source_ip, triggered_at, details): #alert_status has default
+    conn = get_connection()
+    command = "INSERT INTO alerts (rule_id, import_id, source_ip, triggered_at, details) VALUES (?, ?, ?, ?, ?)"
+    conn.execute(command, (rule_id, import_id, source_ip, triggered_at, details))
+    conn.commit()
+    conn.close()
