@@ -8,7 +8,7 @@ def parser(path):
     lines_total = 0
     events = []
 
-    with open(path, encoding="utf-8") as logFile:
+    with open(path, encoding="utf-8") as logFile:#
     
         for line in logFile:
             if not line.strip():
@@ -62,7 +62,7 @@ def parser(path):
 
 if __name__ == "__main__":
     PROJECT_ROOT = Path(__file__).parent.parent
-    LOG_PATH = PROJECT_ROOT / "sample_logs" / "auth.log"
+    LOG_PATH = PROJECT_ROOT / "sample_logs" / "synthetic_auth.log"
     events, lines_total = parser(LOG_PATH)
 
     print("lines_total: ", lines_total)
