@@ -30,3 +30,10 @@ def insert_alert(rule_id, import_id, source_ip, triggered_at, details): #alert_s
     conn.execute(command, (rule_id, import_id, source_ip, triggered_at, details))
     conn.commit()
     conn.close()
+
+def resolve_alert(alert_id, user_id, resolved_at):
+    conn = get_connection()
+    command = "UPDATE alerts SET alert_status = 'resolved', resolved_by = ?, resolved_at = ? WHERE alert_id = ?"
+    conn.execute(command, (user_id, resolved_at, alert_id))
+    conn.commit()
+    conn.close()
