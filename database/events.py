@@ -17,3 +17,4 @@ def search_events(text, event_type):
     conn = get_connection()
     row = conn.execute(command, values).fetchall()
     return row
+

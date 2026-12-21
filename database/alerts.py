@@ -45,3 +45,16 @@ def get_top_failed_ips():
     conn.close()
     return top_failed
 
+def get_events_by_type():
+    conn = get_connection()
+    command = "SELECT event_type, COUNT(*) AS total FROM events GROUP BY event_type ORDER BY total DESC"
+    events_t = conn.execute(command).fetchall()
+    conn.close()
+    return events_t
+
+def get_alerts():
+    conn = get_connection()
+    command = "SELECT alerts.alert_id, alerts.triggered_at, alerts.source_ip, alert_rules.rule_name, alert_rules.severity, alerts.details, alerts.alert_status FROM alerts JOIN alert_rules ON alerts.rule_id = alert_rules.rule_id ORDER BY alerts.triggered_at DESC"
+    g_alerts = conn.execute(command).fetchall()
+    conn.close()
+    return g_alerts
